@@ -8,6 +8,12 @@ Changelog <https://keepachangelog.com/en/1.0.0/>`__
 [v4.0.4] - Unreleased
 --------------------------
 
+Fixes
+~~~~~~~~~
+
+- Preserve SPDX expressions on file and package license matches when importing
+  ScanCode output with the ``license_expression_spdx`` field. See #634.
+
 Docs
 ~~~~~~~~~
 

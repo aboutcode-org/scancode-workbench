@@ -802,6 +802,12 @@ export class WorkbenchDB {
           const { license_references_map, license_references_spdx_map } =
             TopLevelData;
 
+          // Normalize file and package matches before attempting to infer SPDX.
+          if (match.license_expression_spdx) {
+            match.spdx_license_expression = match.license_expression_spdx;
+          }
+          delete match.license_expression_spdx;
+
           // Construct SPDX license expression using available license expression if not already available
           if (
             !match.spdx_license_expression ||
