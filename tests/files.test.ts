@@ -16,6 +16,13 @@ describe("Get file type", () => {
     expect(fileType).toBe("sqlite");
   });
 
+  it("Reject repeated extensions and accept case-insensitive extensions", () => {
+    expect(getFileType(new File([""], "example.JSON"))).toBe("json");
+    expect(getFileType(new File([""], "example.SQLITE"))).toBe("sqlite");
+    expect(getFileType(new File([""], "example.jsonjson"))).toBe("unknown");
+    expect(getFileType(new File([""], "example.sqlitesqlite"))).toBe("unknown");
+  });
+
   it("Identify unknown file types", () => {
     const unknownFile = new File([""], "example.txt");
     const fileType = getFileType(unknownFile);
@@ -46,6 +53,7 @@ describe("Filter opened files", () => {
       validJsonFile,
       validSqliteFile,
       invalidFile,
+      new File([""], "invalid.jsonjson"),
     ]);
     const validFiles = filterValidFiles(fileList);
     expect(validFiles.length).toBe(2);
