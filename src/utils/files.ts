@@ -1,6 +1,6 @@
 const validityRegex = {
-  json: /\.(json)+$/i,
-  sqlite: /\.(sqlite)+$/i,
+  json: /\.json$/i,
+  sqlite: /\.sqlite$/i,
 };
 
 export function getFileType(file: File) {
