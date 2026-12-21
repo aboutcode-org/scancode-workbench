@@ -13,7 +13,12 @@ export function generateLicenseClueNavigationUrl(
   clueFilePath: string,
   fileClueIdx: number
 ) {
-  return `/${ROUTES.LICENSES}?${QUERY_KEYS.LICENSE_CLUE_EXPRESSION}=${clueExpression}&${QUERY_KEYS.LICENSE_CLUE_FILE_PATH}=${clueFilePath}&${QUERY_KEYS.LICENSE_CLUE_FILE_CLUE_IDX}=${fileClueIdx}`;
+  const params = new URLSearchParams({
+    [QUERY_KEYS.LICENSE_CLUE_EXPRESSION]: clueExpression,
+    [QUERY_KEYS.LICENSE_CLUE_FILE_PATH]: clueFilePath,
+    [QUERY_KEYS.LICENSE_CLUE_FILE_CLUE_IDX]: String(fileClueIdx),
+  });
+  return `/${ROUTES.LICENSES}?${params}`;
 }
 
 export const packageNavigationUrlPrefix = `/${ROUTES.PACKAGES}?${QUERY_KEYS.PACKAGE}=`;
