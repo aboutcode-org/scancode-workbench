@@ -8,6 +8,11 @@ Changelog <https://keepachangelog.com/en/1.0.0/>`__
 [v4.0.4] - Unreleased
 --------------------------
 
+Fixes
+~~~~~
+
+- Preserve special characters in license-clue navigation query parameters.
+
 Docs
 ~~~~~~~~~
 

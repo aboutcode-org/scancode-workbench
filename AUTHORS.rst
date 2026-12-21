@@ -14,6 +14,7 @@ The following organizations or individuals have contributed to ScanCode Workbenc
 - @pombredanne => Philippe Ombredanne
 - @pranav1698 => Pranav Kulshrestha
 - @Pushpit07 => Pushpit
+- @raj-aryan-official => Raj Aryan
 - @RituRajSingh878 => Ritu Raj Singh
 - @steven-esser => Steven Esser
 - @Vishal-raj-1 => Vishal Rajput
