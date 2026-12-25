@@ -121,7 +121,7 @@ export function splitDiffIntoLines(diffs: DiffComponents[]) {
 
     const subLines = splitLines.slice(idx);
 
-    for (const subLine of subLines) {
+    for (const [subLineIndex, subLine] of subLines.entries()) {
       const isTrivialDiff = normalizeDiffString(subLine).length === 0;
 
       // Append to last line only if it is non-empty string
@@ -140,7 +140,7 @@ export function splitDiffIntoLines(diffs: DiffComponents[]) {
 
         // Create newline for intermittent newlines
         // (ignore last subLine, it is continued in next line)
-        if (subLine != subLines[subLines.length - 1]) {
+        if (subLineIndex < subLines.length - 1) {
           lines.push([]);
         }
       }

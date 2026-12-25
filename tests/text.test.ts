@@ -84,3 +84,30 @@ describe("Group diffs into Lines", () => {
     }
   );
 });
+
+
+describe("Repeated lines in a diff", () => {
+  it("keeps identical consecutive lines separate", () => {
+    expect(
+      splitDiffIntoLines([{ belongsTo: BelongsIndicator.BOTH, value: "same\nsame" }])
+    ).toEqual([
+      [{ belongsTo: BelongsIndicator.BOTH, value: "same" }],
+      [{ belongsTo: BelongsIndicator.BOTH, value: "same" }],
+    ]);
+  });
+
+  it("continues the final repeated line with the next diff", () => {
+    expect(
+      splitDiffIntoLines([
+        { belongsTo: BelongsIndicator.BOTH, value: "same\nsame" },
+        { belongsTo: BelongsIndicator.MODIFIED, value: " suffix" },
+      ])
+    ).toEqual([
+      [{ belongsTo: BelongsIndicator.BOTH, value: "same" }],
+      [
+        { belongsTo: BelongsIndicator.BOTH, value: "same" },
+        { belongsTo: BelongsIndicator.MODIFIED, value: " suffix" },
+      ],
+    ]);
+  });
+});
